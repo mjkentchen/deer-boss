@@ -7,7 +7,7 @@
    ========================================================================== */
 
 window.DeerFamilyData = Object.freeze({
-  siteTitle: "鹿家職場宇宙",
+  siteTitle: "鹿家嘴職場宇宙",
   siteTagline: "慣老闆、摸魚羊與厭世鴨的辦公室荒謬實錄",
 
   hero: {
