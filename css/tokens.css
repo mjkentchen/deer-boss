@@ -1,0 +1,79 @@
+/* ==========================================================================
+   鹿家職場宇宙 — 設計系統變數（Tokens）
+   美學定位：職場漫畫單行本 × 辦公室貼紙簿
+   ========================================================================== */
+
+:root {
+  /* 核心具名色票 */
+  --paper-white: #FFFFFF;
+  --office-sheet: #F3F6FA;
+  --ink-black: #18181B;
+  --ink-muted: #4A505C;
+  --duck-sun: #FFD43B;
+  --duck-sun-soft: #FFF7D1;
+  --goat-cobalt: #3B5BDB;
+  --goat-cobalt-soft: #E8EEFF;
+  --deer-amber: #F08C00;
+  --deer-amber-soft: #FFF1DB;
+  --line-green: #06C755;
+  --line-green-dark: #05A847;
+  --line-green-soft: #E8FAEF;
+
+  /* 漫畫粗墨線與硬邊陰影 */
+  --border-ink: 2.5px solid var(--ink-black);
+  --border-ink-thin: 2px solid var(--ink-black);
+  --shadow-comic: 5px 5px 0 var(--ink-black);
+  --shadow-comic-sm: 3px 3px 0 var(--ink-black);
+  --shadow-comic-lg: 8px 8px 0 var(--ink-black);
+
+  /* 圓角層級（依元件階層區分，非單一模板圓角） */
+  --radius-panel: 18px;
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  /* 繁體中文字型系統與流體字級 */
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Heiti TC", sans-serif;
+  --text-hero: clamp(2rem, 4.6vw, 3.35rem);
+  --text-h2: clamp(1.625rem, 3vw, 2.35rem);
+  --text-h3: clamp(1.35rem, 2.2vw, 1.85rem);
+  --text-body: 1rem;
+  --text-sm: 0.9375rem;
+  --text-xs: 0.875rem;
+
+  /* 間距系統 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* 版面與互動參數 */
+  --container-max: 1180px;
+  --header-height: 70px;
+  --touch-min: 44px;
+  --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-pop: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 1ms linear;
+    --transition-pop: 1ms linear;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

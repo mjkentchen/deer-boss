@@ -1,0 +1,16 @@
+# 作業系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Python 輔助腳本快取
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 原始壓縮下載包（非網站交付物）
+drive-download-*.zip

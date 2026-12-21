@@ -1,0 +1,1155 @@
+/* ==========================================================================
+   鹿家職場宇宙 — 元件樣式（導覽、主視覺、角色舞台、生態鏈、商品與燈箱）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 共用按鈕與標籤（觸控高度 >= 44px、漫畫按壓手感）
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0.65rem 1.25rem;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  text-decoration: none;
+  border: var(--border-ink);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-comic-sm);
+  cursor: pointer;
+  background-color: var(--paper-white);
+  color: var(--ink-black);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-comic);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink-black);
+}
+
+.btn-primary {
+  background-color: var(--duck-sun);
+  color: var(--ink-black);
+}
+
+.btn-primary:hover {
+  background-color: #FFDF66;
+}
+
+.btn-cobalt {
+  background-color: var(--goat-cobalt);
+  color: var(--paper-white);
+}
+
+.btn-cobalt:hover {
+  background-color: #2F4EC8;
+}
+
+.btn-merch,
+.btn-line-active {
+  background-color: var(--line-green);
+  color: var(--paper-white);
+}
+
+.btn-merch:hover,
+.btn-line-active:hover {
+  background-color: var(--line-green-dark);
+}
+
+.btn-line-pending {
+  background-color: var(--office-sheet);
+  color: var(--ink-muted);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.btn-line-pending:hover {
+  background-color: var(--duck-sun-soft);
+  color: var(--ink-black);
+  transform: none;
+  box-shadow: var(--shadow-comic-sm);
+}
+
+.btn-outline {
+  background-color: var(--paper-white);
+  color: var(--ink-black);
+}
+
+/* 角色主題色變數映射 */
+[data-theme="amber"] {
+  --role-accent: var(--deer-amber);
+  --role-soft: var(--deer-amber-soft);
+  --role-on-accent: var(--paper-white);
+}
+
+[data-theme="cobalt"] {
+  --role-accent: var(--goat-cobalt);
+  --role-soft: var(--goat-cobalt-soft);
+  --role-on-accent: var(--paper-white);
+}
+
+[data-theme="sun"] {
+  --role-accent: var(--duck-sun);
+  --role-soft: var(--duck-sun-soft);
+  --role-on-accent: var(--ink-black);
+}
+
+/* --------------------------------------------------------------------------
+   2. 頂部導覽列與行動版抽屜選單
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--paper-white);
+  border-bottom: var(--border-ink);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  gap: var(--space-4);
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: var(--touch-min);
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--duck-sun);
+  border: var(--border-ink-thin);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--ink-black);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  padding: 0.5rem 0.85rem;
+  background-color: var(--paper-white);
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-control);
+  box-shadow: 2px 2px 0 var(--ink-black);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.nav-toggle-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 18px;
+}
+
+.nav-toggle-bars span {
+  display: block;
+  height: 2.5px;
+  width: 100%;
+  background-color: var(--ink-black);
+  border-radius: 2px;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.nav-toggle[aria-expanded="true"] {
+  background-color: var(--duck-sun);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+.primary-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--paper-white);
+  border-bottom: var(--border-ink);
+  box-shadow: 0 12px 24px rgba(24, 24, 27, 0.14);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.primary-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0.5rem 0.9rem;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: var(--radius-control);
+  border: 2px solid transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  background-color: var(--duck-sun-soft);
+  border-color: var(--ink-black);
+}
+
+.nav-link-merch {
+  background-color: var(--line-green-soft);
+  color: #046B2E;
+}
+
+.nav-link-merch:hover,
+.nav-link-merch.is-active {
+  background-color: var(--line-green);
+  color: var(--paper-white);
+  border-color: var(--ink-black);
+}
+
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .primary-nav {
+    display: block;
+    position: static;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. 首頁職場漫畫分鏡主視覺（單一俐落進場動效）
+   -------------------------------------------------------------------------- */
+.section-hero {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-7);
+  background-color: var(--office-sheet);
+  background-image:
+    radial-gradient(rgba(24, 24, 27, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-bottom: var(--border-ink);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.hero-copy {
+  order: 2;
+}
+
+.hero-panel {
+  order: 1;
+  position: relative;
+  animation: heroPanelEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroPanelEnter {
+  from {
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  padding: 0.35rem 0.9rem;
+  background-color: var(--duck-sun);
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-pill);
+  box-shadow: 2px 2px 0 var(--ink-black);
+  font-weight: 700;
+  font-size: var(--text-xs);
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-4);
+}
+
+.hero-title-line {
+  display: block;
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  color: var(--ink-muted);
+  max-width: 48ch;
+  margin-bottom: var(--space-5);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.hero-quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.quick-jump-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-right: var(--space-1);
+}
+
+.quick-jump-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.35rem 0.85rem;
+  background-color: var(--paper-white);
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.jump-pill:hover {
+  background-color: var(--role-soft);
+  transform: translateY(-2px);
+}
+
+.jump-pill-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--role-accent);
+  border: 1.5px solid var(--ink-black);
+}
+
+.hero-frame {
+  background-color: var(--paper-white);
+  border: 3px solid var(--ink-black);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-comic-lg);
+  overflow: hidden;
+}
+
+.hero-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hero-sticker {
+  margin-top: -1rem;
+  margin-left: var(--space-3);
+  margin-right: var(--space-3);
+  position: relative;
+  z-index: 2;
+  padding: 0.7rem 1rem;
+  background-color: var(--duck-sun);
+  border: var(--border-ink);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-comic-sm);
+  font-weight: 900;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .section-hero {
+    padding-block: var(--space-8);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.02fr 1.12fr;
+    gap: var(--space-7);
+  }
+
+  .hero-copy {
+    order: 1;
+  }
+
+  .hero-panel {
+    order: 2;
+  }
+
+  .hero-sticker {
+    margin-left: 1.5rem;
+    margin-right: -0.5rem;
+    transform: rotate(-1.2deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. 核心角色檔案（獨立交錯漫畫分鏡舞台，白底無縫承接角色立繪）
+   -------------------------------------------------------------------------- */
+.character-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.character-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--paper-white);
+  border: 3px solid var(--ink-black);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-comic);
+  overflow: hidden;
+}
+
+.character-visual {
+  position: relative;
+  background-color: var(--paper-white);
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom: var(--border-ink);
+}
+
+.character-visual::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-color: var(--role-accent);
+  border-bottom: var(--border-ink-thin);
+}
+
+.character-visual img {
+  width: min(100%, 340px);
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+.character-content {
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.character-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.character-name {
+  font-size: var(--text-h3);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.character-role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--role-accent);
+  color: var(--role-on-accent);
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.character-positioning {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink-black);
+  padding-left: var(--space-3);
+  border-left: 4px solid var(--role-accent);
+}
+
+.character-block-title {
+  font-size: var(--text-sm);
+  font-weight: 900;
+  color: var(--ink-black);
+  margin-bottom: var(--space-2);
+}
+
+.character-appearance {
+  color: var(--ink-muted);
+  max-width: 64ch;
+}
+
+.trait-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.trait-item {
+  padding: 0.7rem 0.9rem;
+  background-color: var(--role-soft);
+  border: 1.5px solid var(--ink-black);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+}
+
+.trait-item strong {
+  color: var(--ink-black);
+}
+
+.character-action-line {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  padding: 0.6rem 0.9rem;
+  background-color: var(--office-sheet);
+  border-radius: var(--radius-control);
+  border: 1.5px dashed rgba(24, 24, 27, 0.35);
+}
+
+.character-action-line strong {
+  color: var(--ink-black);
+}
+
+/* 角色漫畫對話泡泡與口頭禪切換互動 */
+.quote-box {
+  margin-top: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.speech-bubble {
+  position: relative;
+  padding: var(--space-4);
+  background-color: var(--paper-white);
+  border: var(--border-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-comic-sm);
+}
+
+.speech-bubble.is-popping {
+  animation: bubblePop var(--transition-pop);
+}
+
+@keyframes bubblePop {
+  0% {
+    transform: scale(0.97);
+  }
+  55% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.speech-bubble-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.speech-bubble-text {
+  font-size: 1.075rem;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--ink-black);
+}
+
+.quote-switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.btn-role-quote {
+  background-color: var(--role-accent);
+  color: var(--role-on-accent);
+}
+
+.btn-role-quote:hover {
+  filter: brightness(1.05);
+}
+
+@media (min-width: 768px) {
+  .character-content {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .character-stage {
+    grid-template-columns: 0.92fr 1.25fr;
+    align-items: stretch;
+  }
+
+  .character-visual {
+    border-bottom: 0;
+    border-right: var(--border-ink);
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .character-visual img {
+    width: min(100%, 380px);
+  }
+
+  .character-stage.is-reversed {
+    grid-template-columns: 1.25fr 0.92fr;
+  }
+
+  .character-stage.is-reversed .character-visual {
+    order: 2;
+    border-right: 0;
+    border-left: var(--border-ink);
+  }
+
+  .character-stage.is-reversed .character-content {
+    order: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. 角色互動與職場生態鏈 ＋ 今日職場隨機吐槽機
+   -------------------------------------------------------------------------- */
+.relationship-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.relation-panel {
+  background-color: var(--paper-white);
+  border: 3px solid var(--ink-black);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-comic);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.relation-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.relation-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.relation-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-pill);
+  background-color: var(--role-accent);
+  color: var(--role-on-accent);
+}
+
+.relation-title {
+  font-size: var(--text-h3);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.relation-subtitle {
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.relation-points {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.relation-point {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--office-sheet);
+  border: 1.5px solid var(--ink-black);
+  border-radius: var(--radius-control);
+}
+
+.relation-point-label {
+  font-weight: 900;
+  font-size: var(--text-sm);
+  margin-bottom: 0.25rem;
+}
+
+.relation-point-desc {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* 隨機吐槽機 */
+.roast-machine {
+  background-color: var(--duck-sun);
+  border: 3px solid var(--ink-black);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-comic);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.roast-machine-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.roast-machine-title {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 900;
+}
+
+.roast-machine-desc {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.roast-output {
+  background-color: var(--paper-white);
+  border: var(--border-ink);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.roast-output.is-popping {
+  animation: bubblePop var(--transition-pop);
+}
+
+.roast-speaker {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.2rem 0.75rem;
+  font-size: var(--text-xs);
+  font-weight: 900;
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-pill);
+  background-color: var(--role-accent, var(--duck-sun));
+  color: var(--role-on-accent, var(--ink-black));
+}
+
+.roast-quote {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 900;
+  line-height: 1.45;
+}
+
+@media (min-width: 768px) {
+  .roast-machine-head {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .roast-output {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .relationship-grid {
+    grid-template-columns: 1fr 1.25fr;
+    align-items: stretch;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. 販售商品專區（LINE 原創貼圖貨架）
+   -------------------------------------------------------------------------- */
+.merch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.merch-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper-white);
+  border: 3px solid var(--ink-black);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-comic);
+  overflow: hidden;
+}
+
+.merch-preview-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: var(--border-ink);
+  background-color: var(--paper-white);
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+}
+
+.merch-preview-btn img {
+  width: 100%;
+  aspect-ratio: 730 / 954;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform var(--transition-pop);
+}
+
+.merch-preview-btn:hover img {
+  transform: scale(1.02);
+}
+
+.merch-zoom-badge {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: 0.35rem 0.75rem;
+  background-color: var(--ink-black);
+  color: var(--paper-white);
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.merch-body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-3);
+}
+
+.merch-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.merch-char-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-pill);
+  background-color: var(--role-soft);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.merch-price {
+  font-size: 1.125rem;
+  font-weight: 900;
+  color: #047A34;
+}
+
+.merch-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.merch-desc {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.merch-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .merch-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .merch-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. 原生 <dialog> 商品大圖預覽燈箱
+   -------------------------------------------------------------------------- */
+.merch-lightbox {
+  width: min(94vw, 760px);
+  max-height: 90dvh;
+  padding: 0;
+  margin: auto;
+  border: 3px solid var(--ink-black);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-comic-lg);
+  background-color: var(--paper-white);
+  color: var(--ink-black);
+  overflow: hidden;
+}
+
+.merch-lightbox::backdrop {
+  background-color: rgba(24, 24, 27, 0.72);
+}
+
+.lightbox-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--duck-sun);
+  border-bottom: var(--border-ink);
+}
+
+.lightbox-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lightbox-tag {
+  padding: 0.15rem 0.6rem;
+  background-color: var(--paper-white);
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.lightbox-title {
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.lightbox-price {
+  font-size: var(--text-sm);
+  font-weight: 900;
+}
+
+.lightbox-close {
+  flex-shrink: 0;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0.45rem 0.9rem;
+  background-color: var(--paper-white);
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-control);
+  box-shadow: 2px 2px 0 var(--ink-black);
+  font-weight: 900;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background-color: var(--office-sheet);
+}
+
+.lightbox-body {
+  flex: 1;
+  overflow-y: auto;
+  background-color: var(--office-sheet);
+  padding: var(--space-4);
+  -webkit-overflow-scrolling: touch;
+}
+
+.lightbox-body img {
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  background-color: var(--paper-white);
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-control);
+}
+
+.lightbox-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--paper-white);
+  border-top: var(--border-ink);
+}
+
+.lightbox-hint {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.lightbox-cta .btn {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .lightbox-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .lightbox-cta .btn {
+    width: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. 頁尾與動態通知提示（Toast）
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--ink-black);
+  color: var(--paper-white);
+  padding-block: var(--space-6);
+  border-top: var(--border-ink);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.footer-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin-bottom: var(--space-1);
+}
+
+.footer-meta {
+  font-size: var(--text-sm);
+  color: #D4D4D8;
+}
+
+.footer-top-btn {
+  background-color: var(--duck-sun);
+  color: var(--ink-black);
+  border-color: var(--paper-white);
+  box-shadow: 3px 3px 0 var(--paper-white);
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-5);
+  z-index: 300;
+  transform: translateX(-50%);
+  width: min(92vw, 440px);
+  pointer-events: none;
+}
+
+.toast-message {
+  pointer-events: auto;
+  padding: 0.85rem 1.1rem;
+  background-color: var(--ink-black);
+  color: var(--paper-white);
+  border: 2.5px solid var(--duck-sun);
+  border-radius: var(--radius-control);
+  box-shadow: 0 10px 24px rgba(24, 24, 27, 0.28);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: center;
+}

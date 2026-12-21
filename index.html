@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鹿家職場宇宙｜痞子鹿・歪嘴羊・鄙視鴨角色介紹與 LINE 貼圖</title>
+  <meta name="description" content="歡迎來到鹿家職場宇宙！認識慣老闆痞子鹿、摸魚大師歪嘴羊與無差別吐槽的鄙視鴨，探索職場三角生態鏈與原創 LINE 貼圖商品。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  >
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  </noscript>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#hero" aria-label="回到鹿家職場宇宙首頁">
+        <span class="brand-mark" aria-hidden="true">鹿</span>
+        <span class="brand-text">鹿家職場宇宙</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="開啟導覽選單"
+      >
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="nav-toggle-text">選單</span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="主要導覽">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#hero">首頁</a></li>
+          <li><a class="nav-link" href="#characters">角色檔案</a></li>
+          <li><a class="nav-link" href="#relationships">職場生態鏈</a></li>
+          <li><a class="nav-link nav-link-merch" href="#merchandise">販售商品</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section section-hero" id="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-badge" id="hero-badge">鹿家辦公室生存實錄</p>
+          <h1 class="hero-title" id="hero-heading">慣老闆畫大餅，摸魚羊比讚，鄙視鴨翻白眼</h1>
+          <p class="hero-lead" id="hero-lead">
+            走進鹿家職場宇宙，一次認識辦公室裡最荒謬的三位靈魂人物，順便收藏讓聊天室瞬間充滿戲劇張力的原創 LINE 貼圖。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#characters">認識三大角色</a>
+            <a class="btn btn-merch" href="#merchandise">逛逛 LINE 貼圖</a>
+          </div>
+          <div class="hero-quick-jump" aria-label="快速跳至單一角色">
+            <span class="quick-jump-label">直達角色檔案</span>
+            <div class="quick-jump-pills" id="hero-character-pills"></div>
+          </div>
+        </div>
+
+        <figure class="hero-panel" id="hero-panel">
+          <div class="hero-frame">
+            <picture id="hero-picture">
+              <source srcset="images/web/banner.webp" type="image/webp">
+              <img
+                src="images/banner.jpeg"
+                alt="鹿家職場辦公室主視覺：穿灰色西裝的痞子鹿老闆雙手插腰露齒奸笑，站在辦公桌後方緊盯抱頭崩潰的歪嘴羊員工"
+                width="1600"
+                height="1200"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </picture>
+          </div>
+          <figcaption class="hero-sticker" id="hero-sticker">
+            「這個案子很簡單，下班前順手弄一下就好。」
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-characters" id="characters" aria-labelledby="characters-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="characters-heading">核心角色檔案</h2>
+          <p class="section-desc">
+            三位風格截然不同的職場代表，點擊每位角色的口頭禪按鈕，立即聽見他們的內心實話。
+          </p>
+        </div>
+        <div class="character-list" id="character-list"></div>
+      </div>
+    </section>
+
+    <section class="section section-relationships section-grid-bg" id="relationships" aria-labelledby="relationships-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="relationships-heading">角色互動與職場生態鏈</h2>
+          <p class="section-desc">
+            當虛偽客套撞上佛系敷衍，再遇上全場最清醒的毒舌旁觀者，辦公室日常立刻變成喜劇現場。
+          </p>
+        </div>
+
+        <div class="relationship-grid" id="relationship-grid"></div>
+
+        <div class="roast-machine" aria-labelledby="roast-machine-heading">
+          <div class="roast-machine-head">
+            <div>
+              <h3 class="roast-machine-title" id="roast-machine-heading">今日職場隨機吐槽機</h3>
+              <p class="roast-machine-desc">按一下按鈕，隨機請鹿家成員送你一句本日職場金句。</p>
+            </div>
+            <button type="button" class="btn btn-cobalt" id="roast-trigger">
+              抽一句職場實話
+            </button>
+          </div>
+          <div class="roast-output" id="roast-output" aria-live="polite">
+            <span class="roast-speaker" id="roast-speaker">鄙視鴨</span>
+            <p class="roast-quote" id="roast-quote">「蛤？你認真的嗎？」</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-merchandise" id="merchandise" aria-labelledby="merchandise-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="merchandise-heading">原創 LINE 貼圖販售商品</h2>
+          <p class="section-desc">
+            點選商品圖片可放大檢視全套貼圖細節；各商品皆已預留線上商店連結位置，後續上架即可直接前往購買。
+          </p>
+        </div>
+        <div class="merch-grid" id="merch-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">鹿家職場宇宙</p>
+        <p class="footer-meta">角色原創設定與 LINE 貼圖展示｜創作者 AngelCatCH</p>
+      </div>
+      <a class="btn btn-outline footer-top-btn" href="#top">回到頁面頂部</a>
+    </div>
+  </footer>
+
+  <dialog class="merch-lightbox" id="merch-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-header">
+        <div class="lightbox-title-group">
+          <span class="lightbox-tag" id="lightbox-character">痞子鹿</span>
+          <h2 class="lightbox-title" id="lightbox-title">商品大圖預覽</h2>
+          <span class="lightbox-price" id="lightbox-price">NT$42</span>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="關閉大圖預覽">
+          關閉
+        </button>
+      </div>
+      <div class="lightbox-body" id="lightbox-body">
+        <picture id="lightbox-picture"></picture>
+      </div>
+      <div class="lightbox-footer">
+        <p class="lightbox-hint" id="lightbox-desc"></p>
+        <div class="lightbox-cta" id="lightbox-cta"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="container noscript-notice">
+      本網站需要啟用 JavaScript 以呈現角色互動語錄與商品大圖預覽功能，請開啟瀏覽器 JavaScript 後重新整理。
+    </div>
+  </noscript>
+
+  <script defer src="js/site-data.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
