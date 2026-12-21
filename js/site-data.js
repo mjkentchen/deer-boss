@@ -12,14 +12,9 @@ window.DeerFamilyData = Object.freeze({
 
   hero: {
     badge: "鹿家辦公室生存實錄",
-    headingLines: [
-      "慣老闆畫大餅，",
-      "摸魚羊比讚，",
-      "鄙視鴨翻白眼",
-    ],
+    headingLines: ["慣老闆畫大餅，", "摸魚羊比讚，", "鄙視鴨翻白眼"],
     heading: "慣老闆畫大餅，摸魚羊比讚，鄙視鴨翻白眼",
-    lead:
-      "走進鹿家職場宇宙，認識辦公室裡最具喜劇反差的三位靈魂人物，一覽他們的經典語錄、三角生態鏈，以及讓聊天室秒變劇場的原創 LINE 貼圖。",
+    lead: "走進鹿家職場宇宙，認識辦公室裡最具喜劇反差的三位靈魂人物，一覽他們的經典語錄、三角生態鏈，以及讓聊天室秒變劇場的原創 LINE 貼圖。",
     bannerWebp: "images/web/banner.webp",
     bannerFallback: "images/banner.jpeg",
     bannerWidth: 1600,
@@ -209,9 +204,10 @@ window.DeerFamilyData = Object.freeze({
       imageFallback: "images/line_deer_1.png",
       cardWidth: 730,
       cardHeight: 954,
-      imageAlt: "LINE 貼圖《就是這麼痞：痞子鹿登場》商品預覽圖，包含多款痞子鹿日常搞笑表情貼圖",
+      imageAlt:
+        "LINE 貼圖《就是這麼痞：痞子鹿登場》商品預覽圖，包含多款痞子鹿日常搞笑表情貼圖",
       // 後續上架可直接填入正式商品網址，例如："https://store.line.me/stickershop/product/..."
-      externalUrl: "",
+      externalUrl: "https://store.line.me/stickershop/product/38795870/zh-Hant",
       linkLabel: "前往 LINE STORE",
       pendingLabel: "連結準備中",
     },
@@ -229,9 +225,10 @@ window.DeerFamilyData = Object.freeze({
       imageFallback: "images/line_deer_happy.png",
       cardWidth: 730,
       cardHeight: 954,
-      imageAlt: "LINE 貼圖《痞子鹿賀歲：羊年大吉發大財》商品預覽圖，包含各式拜年喜氣與紅包貼圖",
+      imageAlt:
+        "LINE 貼圖《痞子鹿賀歲：羊年大吉發大財》商品預覽圖，包含各式拜年喜氣與紅包貼圖",
       // 後續上架可直接填入正式商品網址
-      externalUrl: "",
+      externalUrl: "https://store.line.me/stickershop/product/38827683/zh-Hant",
       linkLabel: "前往 LINE STORE",
       pendingLabel: "連結準備中",
     },
@@ -249,9 +246,10 @@ window.DeerFamilyData = Object.freeze({
       imageFallback: "images/line_goat.png",
       cardWidth: 730,
       cardHeight: 954,
-      imageAlt: "LINE 貼圖《歪嘴羊的日常碎念》商品預覽圖，包含多款黑白手繪歪嘴羊日常吐槽貼圖",
+      imageAlt:
+        "LINE 貼圖《歪嘴羊的日常碎念》商品預覽圖，包含多款黑白手繪歪嘴羊日常吐槽貼圖",
       // 後續上架可直接填入正式商品網址
-      externalUrl: "",
+      externalUrl: "https://store.line.me/stickershop/product/38784633/zh-Hant",
       linkLabel: "前往 LINE STORE",
       pendingLabel: "連結準備中",
     },
