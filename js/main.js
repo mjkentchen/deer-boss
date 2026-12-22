@@ -178,6 +178,204 @@
         pillsContainer.appendChild(pill);
       });
     }
+
+    initHeroCarousel();
+  }
+
+  function initHeroCarousel() {
+    const slides = data.hero.slides;
+    const panelEl = document.getElementById("hero-panel");
+    const viewportEl = document.getElementById("hero-slides-viewport");
+    const trackEl = document.getElementById("hero-slides-track");
+    const stickerEl = document.getElementById("hero-sticker");
+    const dotsEl = document.getElementById("hero-dots");
+    const prevBtn = document.getElementById("hero-prev");
+    const nextBtn = document.getElementById("hero-next");
+    const toggleBtn = document.getElementById("hero-autoplay-toggle");
+    if (!Array.isArray(slides) || !slides.length || !trackEl || !dotsEl) return;
+
+    trackEl.innerHTML = "";
+    dotsEl.innerHTML = "";
+
+    slides.forEach((slide, index) => {
+      const slideEl = createEl("div", {
+        className: "hero-slide",
+        attrs: {
+          role: "tabpanel",
+          "aria-roledescription": "slide",
+          "aria-label": `第 ${index + 1} 張，共 ${slides.length} 張`,
+        },
+      });
+      const pic = createPicture(
+        slide.webp,
+        slide.fallback,
+        slide.alt,
+        slide.width,
+        slide.height,
+        index === 0
+      );
+      const img = pic.querySelector ? pic.querySelector("img") : null;
+      if (img && slide.objectPosition) {
+        img.style.objectPosition = slide.objectPosition;
+      }
+      slideEl.appendChild(pic);
+      trackEl.appendChild(slideEl);
+
+      const dotBtn = createEl("button", {
+        className: "carousel-dot",
+        attrs: {
+          type: "button",
+          role: "tab",
+          "aria-selected": index === 0 ? "true" : "false",
+          "aria-label": `切換至第 ${index + 1} 張主視覺`,
+        },
+      });
+      dotBtn.addEventListener("click", () => {
+        goToSlide(index, true);
+      });
+      dotsEl.appendChild(dotBtn);
+    });
+
+    let currentIndex = 0;
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let userPaused = prefersReducedMotion;
+    let hoverOrFocusPaused = false;
+    let timerId = null;
+    const intervalMs = data.hero.autoplayMs || 4500;
+
+    function updateAutoplayButton() {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute("aria-pressed", String(userPaused));
+      toggleBtn.setAttribute(
+        "aria-label",
+        userPaused ? "繼續自動輪播" : "暫停自動輪播"
+      );
+      toggleBtn.textContent = userPaused ? "播放" : "暫停";
+    }
+
+    function stopTimer() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (userPaused || hoverOrFocusPaused || slides.length <= 1) return;
+      if (typeof document !== "undefined" && document.hidden) return;
+      timerId = window.setInterval(() => {
+        goToSlide(currentIndex + 1, false);
+      }, intervalMs);
+    }
+
+    function goToSlide(targetIndex, resetTimer) {
+      currentIndex = (targetIndex + slides.length) % slides.length;
+      if (trackEl.style) {
+        trackEl.style.transform = `translateX(-${currentIndex * 100}%)`;
+      }
+
+      const activeSlide = slides[currentIndex];
+      if (stickerEl && activeSlide && activeSlide.caption) {
+        stickerEl.textContent = activeSlide.caption;
+        triggerPop(stickerEl);
+      }
+
+      const dotButtons = Array.from(dotsEl.children || []);
+      dotButtons.forEach((btn, idx) => {
+        btn.setAttribute("aria-selected", idx === currentIndex ? "true" : "false");
+      });
+
+      if (resetTimer) {
+        startTimer();
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1, true));
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1, true));
+    }
+    if (toggleBtn) {
+      updateAutoplayButton();
+      toggleBtn.addEventListener("click", () => {
+        userPaused = !userPaused;
+        updateAutoplayButton();
+        if (userPaused) {
+          stopTimer();
+        } else {
+          startTimer();
+        }
+      });
+    }
+
+    if (panelEl) {
+      panelEl.addEventListener("mouseenter", () => {
+        hoverOrFocusPaused = true;
+        stopTimer();
+      });
+      panelEl.addEventListener("mouseleave", () => {
+        hoverOrFocusPaused = false;
+        startTimer();
+      });
+      panelEl.addEventListener("focusin", () => {
+        hoverOrFocusPaused = true;
+        stopTimer();
+      });
+      panelEl.addEventListener("focusout", () => {
+        hoverOrFocusPaused = false;
+        startTimer();
+      });
+      panelEl.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          goToSlide(currentIndex - 1, true);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          goToSlide(currentIndex + 1, true);
+        }
+      });
+    }
+
+    // 行動裝置左右滑動切換
+    if (viewportEl) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      viewportEl.addEventListener(
+        "touchstart",
+        (event) => {
+          if (!event.touches || !event.touches.length) return;
+          touchStartX = event.touches[0].clientX;
+          touchStartY = event.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      viewportEl.addEventListener(
+        "touchend",
+        (event) => {
+          if (!event.changedTouches || !event.changedTouches.length) return;
+          const dx = event.changedTouches[0].clientX - touchStartX;
+          const dy = event.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            goToSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1, true);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopTimer();
+      } else {
+        startTimer();
+      }
+    });
+
+    startTimer();
   }
 
   /* ------------------------------------------------------------------------

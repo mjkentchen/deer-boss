@@ -33,6 +33,8 @@ def resize_by_width(img: Image.Image, max_width: int) -> Image.Image:
 def process_standard_images() -> None:
     specs = [
         ("banner.jpeg", "banner.webp", 1600, 84, False),
+        ("banner_boss_goat.jpg", "banner_boss_goat.webp", 1600, 84, False),
+        ("banner_duck_goat.jpg", "banner_duck_goat.webp", 1200, 85, False),
         ("deer.png", "deer.webp", 960, 88, True),
         ("goat.png", "goat.webp", 960, 88, True),
         ("duck.png", "duck.webp", 960, 88, True),

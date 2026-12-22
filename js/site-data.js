@@ -22,6 +22,39 @@ window.DeerFamilyData = Object.freeze({
     bannerAlt:
       "鹿家職場辦公室主視覺：穿灰色西裝的痞子鹿老闆雙手插腰露齒奸笑，站在辦公桌後方盯著雙手抱頭崩潰的歪嘴羊員工",
     stickerCaption: "「這個案子很簡單，下班前順手弄一下就好。」",
+    autoplayMs: 4500,
+    slides: [
+      {
+        id: "slide-overtime",
+        webp: "images/web/banner.webp",
+        fallback: "images/banner.jpeg",
+        width: 1600,
+        height: 1200,
+        objectPosition: "50% 50%",
+        alt: "鹿家職場辦公室實況：穿灰色西裝的痞子鹿老闆雙手插腰露齒奸笑，站在辦公桌後方盯著雙手抱頭崩潰的歪嘴羊員工",
+        caption: "「這個案子很簡單，下班前順手弄一下就好。」",
+      },
+      {
+        id: "slide-boss-office",
+        webp: "images/web/banner_boss_goat.webp",
+        fallback: "images/banner_boss_goat.jpg",
+        width: 1600,
+        height: 1200,
+        objectPosition: "50% 50%",
+        alt: "老闆辦公室面談：痞子鹿大老闆微笑靠在主管椅上，歪嘴羊搓手鞠躬哈腰露出敷衍又算計的笑容",
+        caption: "「好好好，老闆說得都對（內心盤算準時下班）。」",
+      },
+      {
+        id: "slide-duck-selfie",
+        webp: "images/web/banner_duck_goat.webp",
+        fallback: "images/banner_duck_goat.jpg",
+        width: 1200,
+        height: 1600,
+        objectPosition: "50% 22%",
+        alt: "辦公室偷拍實況：毛茸茸鮮黃色鄙視鴨舉起手機翻白眼自拍，後方歪嘴羊正靠在辦公椅上打瞌睡摸魚",
+        caption: "「喔，你開心就好。（順手拍下摸魚現行犯）」",
+      },
+    ],
   },
 
   characters: [

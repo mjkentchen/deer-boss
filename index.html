@@ -76,23 +76,65 @@
           </div>
         </div>
 
-        <figure class="hero-panel" id="hero-panel">
+        <figure
+          class="hero-panel"
+          id="hero-panel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="鹿家職場主視覺輪播"
+        >
           <div class="hero-frame">
-            <picture id="hero-picture">
-              <source srcset="images/web/banner.webp" type="image/webp">
-              <img
-                src="images/banner.jpeg"
-                alt="鹿家職場辦公室主視覺：穿灰色西裝的痞子鹿老闆雙手插腰露齒奸笑，站在辦公桌後方緊盯抱頭崩潰的歪嘴羊員工"
-                width="1600"
-                height="1200"
-                decoding="async"
-                fetchpriority="high"
-              >
-            </picture>
+            <div class="hero-slides-viewport" id="hero-slides-viewport">
+              <div class="hero-slides-track" id="hero-slides-track">
+                <div class="hero-slide">
+                  <picture>
+                    <source srcset="images/web/banner.webp" type="image/webp">
+                    <img
+                      src="images/banner.jpeg"
+                      alt="鹿家職場辦公室實況：穿灰色西裝的痞子鹿老闆雙手插腰露齒奸笑，站在辦公桌後方盯著雙手抱頭崩潰的歪嘴羊員工"
+                      width="1600"
+                      height="1200"
+                      decoding="async"
+                      fetchpriority="high"
+                    >
+                  </picture>
+                </div>
+              </div>
+            </div>
           </div>
-          <figcaption class="hero-sticker" id="hero-sticker">
+          <figcaption class="hero-sticker" id="hero-sticker" aria-live="polite">
             「這個案子很簡單，下班前順手弄一下就好。」
           </figcaption>
+          <div class="hero-carousel-controls" id="hero-carousel-controls">
+            <div class="carousel-nav-group">
+              <button
+                type="button"
+                class="carousel-btn"
+                id="hero-prev"
+                aria-label="上一張主視覺"
+              >
+                上一張
+              </button>
+              <button
+                type="button"
+                class="carousel-btn"
+                id="hero-next"
+                aria-label="下一張主視覺"
+              >
+                下一張
+              </button>
+            </div>
+            <div class="carousel-dots" id="hero-dots" role="tablist" aria-label="選擇主視覺投影片"></div>
+            <button
+              type="button"
+              class="carousel-btn carousel-toggle"
+              id="hero-autoplay-toggle"
+              aria-pressed="false"
+              aria-label="暫停自動輪播"
+            >
+              暫停
+            </button>
+          </div>
         </figure>
       </div>
     </section>
