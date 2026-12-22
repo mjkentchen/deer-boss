@@ -22,7 +22,7 @@ window.DeerFamilyData = Object.freeze({
     bannerAlt:
       "鹿家職場辦公室主視覺：穿灰色西裝的痞子鹿老闆雙手插腰露齒奸笑，站在辦公桌後方盯著雙手抱頭崩潰的歪嘴羊員工",
     stickerCaption: "「這個案子很簡單，下班前順手弄一下就好。」",
-    autoplayMs: 4500,
+    autoplayMs: 3500,
     slides: [
       {
         id: "slide-overtime",

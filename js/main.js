@@ -212,7 +212,7 @@
         slide.alt,
         slide.width,
         slide.height,
-        index === 0
+        true
       );
       const img = pic.querySelector ? pic.querySelector("img") : null;
       if (img && slide.objectPosition) {
@@ -237,13 +237,10 @@
     });
 
     let currentIndex = 0;
-    const prefersReducedMotion =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let userPaused = prefersReducedMotion;
-    let hoverOrFocusPaused = false;
+    let userPaused = false;
+    let hoverPaused = false;
     let timerId = null;
-    const intervalMs = data.hero.autoplayMs || 4500;
+    const intervalMs = data.hero.autoplayMs || 3500;
 
     function updateAutoplayButton() {
       if (!toggleBtn) return;
@@ -264,7 +261,7 @@
 
     function startTimer() {
       stopTimer();
-      if (userPaused || hoverOrFocusPaused || slides.length <= 1) return;
+      if (userPaused || hoverPaused || slides.length <= 1) return;
       if (typeof document !== "undefined" && document.hidden) return;
       timerId = window.setInterval(() => {
         goToSlide(currentIndex + 1, false);
@@ -312,23 +309,19 @@
       });
     }
 
+    // 僅於滑鼠停留在圖片畫框上方時暫停，點擊下方按鈕不會鎖住自動播放
+    if (viewportEl) {
+      viewportEl.addEventListener("mouseenter", () => {
+        hoverPaused = true;
+        stopTimer();
+      });
+      viewportEl.addEventListener("mouseleave", () => {
+        hoverPaused = false;
+        startTimer();
+      });
+    }
+
     if (panelEl) {
-      panelEl.addEventListener("mouseenter", () => {
-        hoverOrFocusPaused = true;
-        stopTimer();
-      });
-      panelEl.addEventListener("mouseleave", () => {
-        hoverOrFocusPaused = false;
-        startTimer();
-      });
-      panelEl.addEventListener("focusin", () => {
-        hoverOrFocusPaused = true;
-        stopTimer();
-      });
-      panelEl.addEventListener("focusout", () => {
-        hoverOrFocusPaused = false;
-        startTimer();
-      });
       panelEl.addEventListener("keydown", (event) => {
         if (event.key === "ArrowLeft") {
           event.preventDefault();
