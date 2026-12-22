@@ -61,6 +61,7 @@ def process_line_merch_images() -> None:
         ("line_deer_1.png", "line_deer_1", (315, 76, 1045, 1030), (315, 76, 1045, 2120)),
         ("line_deer_happy.png", "line_deer_happy", (315, 76, 1045, 1030), (315, 76, 1045, 2490)),
         ("line_goat.png", "line_goat", (315, 76, 1045, 1030), (315, 76, 1045, 2480)),
+        ("line_duck.jpg", "line_duck", (212, 56, 805, 815), (212, 56, 805, 1875)),
     ]
     for src_name, stem, card_box, full_box in merch_files:
         src = IMAGES_DIR / src_name

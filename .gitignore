@@ -14,3 +14,4 @@ venv/
 
 # 原始壓縮下載包（非網站交付物）
 drive-download-*.zip
+*.mp4

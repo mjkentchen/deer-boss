@@ -286,5 +286,26 @@ window.DeerFamilyData = Object.freeze({
       linkLabel: "前往 LINE STORE",
       pendingLabel: "連結準備中",
     },
+    {
+      id: "line-duck",
+      title: "鄙視鴨的日常",
+      creator: "AngelCatCH",
+      characterId: "duck",
+      characterName: "鄙視鴨",
+      priceLabel: "NT$60",
+      description:
+        "毛茸茸的外表下，藏著一顆看透世俗的靈魂。背上小側背包，用最無辜的眼神給予最精準的鄙視。日常聊天、敷衍同事、吐槽朋友必備！",
+      cardImageWebp: "images/web/line_duck_card.webp",
+      fullImageWebp: "images/web/line_duck_full.webp",
+      imageFallback: "images/line_duck.jpg",
+      cardWidth: 593,
+      cardHeight: 759,
+      imageAlt:
+        "LINE 貼圖《鄙視鴨的日常》商品預覽圖，包含多款毛茸茸鮮黃小鴨翻白眼吐槽與賀歲表情貼圖",
+      // 後續上架可直接填入正式商品網址
+      externalUrl: "https://store.line.me/stickershop/product/38933206/",
+      linkLabel: "前往 LINE STORE",
+      pendingLabel: "連結準備中",
+    },
   ],
 });
